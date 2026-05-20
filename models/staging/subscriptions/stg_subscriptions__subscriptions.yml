@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_subscriptions__subscriptions
+    description: "Customer subscription records with derived revenue fields"
+    columns:
+      - name: subscription_id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+      - name: vehicle_id
+        data_tests: [not_null]
+      - name: subscription_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [active, completed, cancelled]
+      - name: monthly_fee
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"

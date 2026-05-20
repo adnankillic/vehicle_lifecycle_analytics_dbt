@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_maintenance__maintenance
+    description: "Maintenance history with predictive next-due fields"
+    columns:
+      - name: maintenance_id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+      - name: maintenance_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [oil_change, tyre_rotation, tuv_inspection,
+                       seasonal_tyre, brake_service, air_filter]

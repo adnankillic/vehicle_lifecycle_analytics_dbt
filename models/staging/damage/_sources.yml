@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: damage
+    database: YOUR_GCP_PROJECT_ID
+    schema: vla_raw
+
+    tables:
+      - name: damages
+        description: "Damage events reported during subscriptions"
+        columns:
+          - name: damage_id
+            tests:
+              - not_null
+              - unique
+          - name: vehicle_id
+            tests:
+              - not_null
+          - name: subscription_id
+            tests:
+              - not_null
+          - name: reported_date
+            tests:
+              - not_null
+          - name: severity
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [minor, moderate, major]
+          - name: repair_cost
+            tests:
+              - not_null

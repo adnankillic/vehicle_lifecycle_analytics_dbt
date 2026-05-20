@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_vehicles
+    description: >
+      Vehicle dimension table containing all static attributes.
+      One row per vehicle, from acquisition through end of lifecycle.
+
+    columns:
+      - name: vehicle_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: vin
+        description: Vehicle Identification Number — globally unique identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: brand
+        description: Vehicle manufacturer (e.g. BMW, Volkswagen, Tesla)
+        tests:
+          - not_null
+
+      - name: model
+        description: Vehicle model name within the brand
+
+      - name: variant
+        description: Trim level of the vehicle (Base, Comfort, Sport, Premium)
+
+      - name: fuel_type
+        description: Propulsion type (petrol, diesel, electric, hybrid)
+
+      - name: color
+        description: Exterior color of the vehicle
+
+      - name: purchase_price
+        description: Gross purchase price paid to the OEM in euros
+
+      - name: acquisition_date
+        description: Date the vehicle entered the fleet
+
+      - name: oem_partner
+        description: OEM group the vehicle was sourced from
+
+      - name: contract_type
+        description: Procurement structure (direct_purchase, leaseback, buyback_guaranteed)
+
+      - name: is_low_emission
+        description: True for electric or hybrid vehicles
+
+      - name: vehicle_segment
+        description: Price-based segment (economy, mid_range, premium)

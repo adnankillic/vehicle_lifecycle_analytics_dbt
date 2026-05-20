@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: maintenance
+    database: YOUR_GCP_PROJECT_ID
+    schema: vla_raw
+
+    tables:
+      - name: maintenance
+        description: "Scheduled and damage-related maintenance records"
+        columns:
+          - name: maintenance_id
+            tests:
+              - not_null
+              - unique
+          - name: vehicle_id
+            tests:
+              - not_null
+          - name: maintenance_type
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [oil_change, tyre_rotation, tuv_inspection,
+                           seasonal_tyre, brake_service, air_filter]
+          - name: scheduled_date
+            tests:
+              - not_null
+          - name: cost
+            tests:
+              - not_null

@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: remarketing
+    database: YOUR_GCP_PROJECT_ID
+    schema: vla_raw
+
+    tables:
+      - name: remarketing
+        description: "Vehicle exit and resale records"
+        columns:
+          - name: vehicle_id
+            tests:
+              - not_null
+              - unique
+          - name: exit_date
+            tests:
+              - not_null
+          - name: sale_price
+            tests:
+              - not_null
+          - name: sale_channel
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [auction, dealer, b2b_fleet]

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_damage__damages
+    description: "Damage events with insurance cost split and seasonality"
+    columns:
+      - name: damage_id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+      - name: severity
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [minor, moderate, major]
+      - name: repair_cost
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"

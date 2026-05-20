@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: logistics
+    database: YOUR_GCP_PROJECT_ID
+    schema: vla_raw
+
+    tables:
+      - name: deliveries
+        description: "Outbound and inbound delivery records"
+        columns:
+          - name: delivery_id
+            tests:
+              - not_null
+              - unique
+          - name: subscription_id
+            tests:
+              - not_null
+          - name: vehicle_id
+            tests:
+              - not_null
+          - name: delivery_type
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [outbound, inbound]
+          - name: delivery_method
+            tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [home_delivery, hub_pickup]
+          - name: planned_date
+            tests:
+              - not_null

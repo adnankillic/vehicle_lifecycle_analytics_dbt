@@ -1,0 +1,16 @@
+# Copy this file to:
+#   Mac/Linux : ~/.dbt/profiles.yml
+#   Windows   : C:\Users\USERNAME\.dbt\profiles.yml
+
+vehicle_lifecycle_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: YOUR_GCP_PROJECT_ID
+      dataset: vla_default
+      location: EU
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive

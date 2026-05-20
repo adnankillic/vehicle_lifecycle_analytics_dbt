@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: fct_predictive_maintenance
+    description: >
+      Maintenance history enriched with next-due alerts.
+      Combines scheduled and damage-related maintenance records with
+      current vehicle odometer readings to flag overdue or upcoming services.
+      Key question: which vehicles need maintenance in the next 30 days?
+
+    columns:
+      - name: maintenance_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: vehicle_id
+        description: Foreign key to the vehicle
+        tests:
+          - not_null
+
+      - name: maintenance_type
+        description: Type of service performed (oil_change, tyre_rotation, tuv_inspection, etc.)
+
+      - name: maintenance_category
+        description: Whether the maintenance was preventive or triggered by a damage event
+
+      - name: scheduled_date
+        description: Date the maintenance was originally scheduled
+
+      - name: completed_date
+        description: Date the maintenance was actually completed
+
+      - name: days_to_complete
+        description: Number of days between scheduled and completed date
+
+      - name: cost
+        description: Cost of the maintenance service in euros
+
+      - name: service_partner
+        description: Name of the workshop or service center
+
+      - name: mileage_at_service
+        description: Odometer reading at the time of the service
+
+      - name: next_due_date
+        description: Date by which the next service of this type is due
+
+      - name: next_due_km
+        description: Odometer threshold at which the next service is due
+
+      - name: damage_id
+        description: Foreign key to the damage event — null for preventive maintenance
+
+      - name: brand
+        description: Manufacturer of the vehicle
+
+      - name: current_odometer_km
+        description: Current odometer reading from fleet inventory
+
+      - name: maintenance_status
+        description: >
+          Alert status based on next_due_date:
+          overdue (past due), due_soon (within 30 days), ok
+
+      - name: km_threshold_exceeded
+        description: True if the current odometer has passed the next_due_km threshold

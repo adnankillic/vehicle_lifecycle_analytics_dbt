@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_delivery_performance
+    description: >
+      Delivery records enriched with season label and critical delay flag.
+      A delay is considered critical when it exceeds 3 days.
+      This model feeds fct_delivery_performance in the marts layer.
+
+    columns:
+      - name: delivery_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: vehicle_id
+        description: Foreign key to the vehicle
+        tests:
+          - not_null
+
+      - name: subscription_id
+        description: Foreign key to the subscription
+        tests:
+          - not_null
+
+      - name: delivery_type
+        description: Direction of delivery — outbound (to customer) or inbound (return)
+
+      - name: delivery_method
+        description: How the vehicle was delivered — home_delivery or hub_pickup
+
+      - name: logistics_partner
+        description: Name of the logistics company that handled the delivery
+
+      - name: region
+        description: German federal state where the delivery took place
+
+      - name: delivery_season
+        description: Season derived from delivery month (winter, spring, summer, autumn)
+
+      - name: is_delayed
+        description: True if actual delivery date is later than planned date
+
+      - name: delay_days
+        description: Number of days between planned and actual delivery date
+
+      - name: delivery_cost
+        description: Cost of the delivery in euros
+
+      - name: is_critical_delay
+        description: True if delay exceeds 3 days

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_logistics__deliveries
+    description: "Outbound and inbound delivery records with delay flags"
+    columns:
+      - name: delivery_id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+      - name: delivery_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [outbound, inbound]
+      - name: delivery_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [home_delivery, hub_pickup]
+      - name: delay_days
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"

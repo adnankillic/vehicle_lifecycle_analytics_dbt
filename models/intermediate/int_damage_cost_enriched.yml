@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_damage_cost_enriched
+    description: >
+      Damage events joined with vehicle and subscription context.
+      Adds brand, segment, and two derived cost metrics:
+      repair cost as a percentage of vehicle purchase price,
+      and estimated revenue lost while the vehicle was in repair.
+
+    columns:
+      - name: damage_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: vehicle_id
+        description: Foreign key to the vehicle
+        tests:
+          - not_null
+
+      - name: subscription_id
+        description: Foreign key to the subscription during which the damage occurred
+
+      - name: reported_date
+        description: Date the damage was reported
+        tests:
+          - not_null
+
+      - name: damage_type
+        description: Category of damage (scratch, dent, mechanical, windshield, tyre, total_loss)
+
+      - name: severity
+        description: Severity level of the damage (minor, moderate, major)
+
+      - name: repair_cost
+        description: Total cost to repair the damage in euros
+
+      - name: repair_days
+        description: Number of days the vehicle was out of service for repair
+
+      - name: at_fault
+        description: Party responsible for the damage (customer, third_party, unknown)
+
+      - name: insurance_claimed
+        description: True if the damage was claimed through insurance
+
+      - name: insurance_covered_cost
+        description: Portion of repair cost covered by insurance
+
+      - name: self_insured_cost
+        description: Portion of repair cost borne by the company
+
+      - name: damage_season
+        description: Season when the damage was reported (winter, spring, summer, autumn)
+
+      - name: brand
+        description: Vehicle brand
+
+      - name: vehicle_segment
+        description: Price segment of the vehicle (economy, mid_range, premium)
+
+      - name: repair_cost_to_purchase_pct
+        description: Repair cost as a percentage of the vehicle purchase price
+
+      - name: revenue_lost_during_repair
+        description: Estimated subscription revenue lost while the vehicle was being repaired

@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: fct_fleet_utilization
+    description: >
+      Fleet utilization metrics per vehicle.
+      Combines vehicle attributes, current inventory status, active day counts,
+      and total damage and maintenance costs.
+      The utilization rate uses is_salable to exclude vehicles with
+      technical issues from the denominator.
+
+    columns:
+      - name: vehicle_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: brand
+        description: Vehicle manufacturer
+
+      - name: model
+        description: Vehicle model name
+
+      - name: fuel_type
+        description: Propulsion type (petrol, diesel, electric, hybrid)
+
+      - name: vehicle_segment
+        description: Price-based segment (economy, mid_range, premium)
+
+      - name: is_low_emission
+        description: True for electric or hybrid vehicles
+
+      - name: purchase_price
+        description: Gross purchase price in euros
+
+      - name: acquisition_date
+        description: Date the vehicle entered the fleet
+
+      - name: current_status
+        description: Current operational status of the vehicle
+
+      - name: is_salable
+        description: >
+          True if the vehicle is technically ready to be assigned to a new subscription.
+          A vehicle in compound may still be unsalable due to pending inspections or paperwork.
+
+      - name: is_available_for_subscription
+        description: True if the vehicle is in compound or transit and salable
+
+      - name: odometer_km
+        description: Current odometer reading in kilometres
+
+      - name: total_days_in_fleet
+        description: Total calendar days since acquisition
+
+      - name: active_days
+        description: Days assigned to a customer subscription
+
+      - name: idle_days
+        description: Days not assigned to any subscription
+
+      - name: utilization_rate_pct
+        description: Percentage of fleet days generating subscription revenue
+
+      - name: total_damage_count
+        description: Total number of damage events recorded for this vehicle
+
+      - name: total_days_in_repair
+        description: Total days the vehicle was out of service for damage repair
+
+      - name: total_repair_cost
+        description: Total cumulative repair cost in euros
+
+      - name: total_maintenance_cost
+        description: Total cumulative preventive and damage-related maintenance cost in euros

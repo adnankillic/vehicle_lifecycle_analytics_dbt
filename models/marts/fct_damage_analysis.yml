@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fct_damage_analysis
+    description: >
+      Damage event analysis enriched with vehicle and subscription context.
+      Key questions: which brands damage more frequently?
+      What is the split between insurance-covered and self-insured costs?
+      How much revenue is lost while vehicles are in repair?
+
+    columns:
+      - name: damage_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: vehicle_id
+        description: Foreign key to the vehicle
+        tests:
+          - not_null
+
+      - name: subscription_id
+        description: Foreign key to the subscription during which the damage occurred
+
+      - name: reported_date
+        description: Date the damage was reported
+
+      - name: damage_type
+        description: Category of damage (scratch, dent, mechanical, windshield, tyre, total_loss)
+
+      - name: severity
+        description: Severity level (minor, moderate, major)
+
+      - name: repair_cost
+        description: Total repair cost in euros
+
+      - name: repair_days
+        description: Days the vehicle was out of service for repair
+
+      - name: at_fault
+        description: Responsible party (customer, third_party, unknown)
+
+      - name: insurance_claimed
+        description: True if the damage was submitted as an insurance claim
+
+      - name: insurance_covered_cost
+        description: Portion of repair cost reimbursed by insurance
+
+      - name: self_insured_cost
+        description: Portion of repair cost absorbed by the company
+
+      - name: damage_season
+        description: Season when the damage was reported (winter, spring, summer, autumn)
+
+      - name: brand
+        description: Manufacturer of the damaged vehicle
+
+      - name: fuel_type
+        description: Propulsion type of the vehicle
+
+      - name: vehicle_segment
+        description: Price segment of the vehicle (economy, mid_range, premium)
+
+      - name: purchase_price
+        description: Original purchase price of the vehicle in euros
+
+      - name: repair_cost_to_purchase_pct
+        description: Repair cost expressed as a percentage of vehicle purchase price
+
+      - name: revenue_lost_during_repair
+        description: Estimated subscription revenue lost while the vehicle was being repaired

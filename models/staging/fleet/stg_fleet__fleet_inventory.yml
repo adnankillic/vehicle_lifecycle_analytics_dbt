@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_fleet__fleet_inventory
+    description: "Current fleet status and availability per vehicle"
+    columns:
+      - name: vehicle_id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+      - name: current_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [in_transit, in_compound, with_customer, in_repair, remarketed]

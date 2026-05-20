@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: fct_vehicle_pnl
+    description: >
+      Per-vehicle unit economics across the full lifecycle.
+      Aggregates all revenue and cost streams for each vehicle —
+      from OEM purchase through subscriptions, logistics, repairs,
+      maintenance and final remarketing sale.
+      Key question: did this vehicle make money?
+
+    columns:
+      - name: vehicle_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: brand
+        description: Vehicle manufacturer
+
+      - name: model
+        description: Vehicle model name
+
+      - name: fuel_type
+        description: Propulsion type (petrol, diesel, electric, hybrid)
+
+      - name: vehicle_segment
+        description: Price segment (economy, mid_range, premium)
+
+      - name: purchase_price
+        description: Gross purchase price paid to the OEM in euros
+
+      - name: acquisition_date
+        description: Date the vehicle entered the fleet
+
+      - name: oem_partner
+        description: OEM group the vehicle was sourced from
+
+      - name: contract_type
+        description: Procurement structure (direct_purchase, leaseback, buyback_guaranteed)
+
+      - name: total_subscriptions
+        description: Total number of subscription contracts assigned to this vehicle
+
+      - name: completed_subscriptions
+        description: Number of subscriptions that ran to their planned end date
+
+      - name: total_subscription_revenue
+        description: Total revenue generated from all subscription contracts in euros
+
+      - name: acquisition_cost
+        description: Original purchase price — the primary capital outlay
+
+      - name: total_logistics_cost
+        description: Sum of all outbound and inbound delivery costs in euros
+
+      - name: total_repair_cost
+        description: Sum of all damage repair costs in euros
+
+      - name: total_self_insured_cost
+        description: Portion of repair costs not covered by insurance
+
+      - name: total_insurance_covered_cost
+        description: Portion of repair costs reimbursed by insurance
+
+      - name: total_maintenance_cost
+        description: Sum of all preventive and damage-related maintenance costs in euros
+
+      - name: total_operational_cost
+        description: Logistics + repair + maintenance costs combined (excludes acquisition)
+
+      - name: remarketing_sale_price
+        description: Price achieved when the vehicle was sold at end of lifecycle
+
+      - name: book_value
+        description: Depreciated book value of the vehicle at time of sale
+
+      - name: residual_value_gap
+        description: Difference between sale price and book value — positive means above expectation
+
+      - name: residual_value_gap_pct
+        description: Residual value gap as a percentage of book value
+
+      - name: sale_channel
+        description: Channel through which the vehicle was sold (auction, dealer, b2b_fleet)
+
+      - name: exit_mileage
+        description: Odometer reading at the time of remarketing sale
+
+      - name: days_to_sell
+        description: Number of days between exit from fleet and final sale
+
+      - name: remarketing_outcome
+        description: Whether the vehicle sold above or below book value
+
+      - name: total_revenue
+        description: Subscription revenue plus remarketing sale price
+
+      - name: total_cost
+        description: Acquisition plus all operational costs
+
+      - name: gross_margin
+        description: Total revenue minus total cost in euros
+
+      - name: vehicle_roi_pct
+        description: Gross margin as a percentage of acquisition cost
+
+      - name: total_damage_events
+        description: Total number of damage events recorded for this vehicle
+
+      - name: total_deliveries
+        description: Total number of delivery movements (outbound and inbound)
+
+      - name: preventive_maintenance_count
+        description: Number of scheduled preventive maintenance services completed

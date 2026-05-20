@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_fleet__vehicles
+    description: "Cleaned vehicle master table with derived segment and emission fields"
+    columns:
+      - name: vehicle_id
+        description: "Primary key"
+        data_tests: [unique, not_null]
+      - name: vin
+        data_tests: [unique, not_null]
+      - name: fuel_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [petrol, diesel, electric, hybrid]
+      - name: vehicle_segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [premium, mid_range, economy]

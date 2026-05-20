@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_vehicle_active_days
+    description: >
+      Active vs idle days per vehicle since acquisition.
+      Active days are days the vehicle was assigned to a customer subscription.
+      Idle days are all remaining days (in compound, in repair, in transit).
+      This model is the foundation for utilization rate calculation.
+
+    columns:
+      - name: vehicle_id
+        description: Primary key — one row per vehicle
+        tests:
+          - unique
+          - not_null
+
+      - name: acquisition_date
+        description: Date the vehicle entered the fleet
+        tests:
+          - not_null
+
+      - name: total_days_in_fleet
+        description: Total calendar days since acquisition date
+
+      - name: active_days
+        description: Days the vehicle was assigned to a customer subscription
+
+      - name: idle_days
+        description: Days the vehicle was not with a customer (compound, repair, transit)
+
+      - name: utilization_rate_pct
+        description: Percentage of fleet days the vehicle was actively generating revenue

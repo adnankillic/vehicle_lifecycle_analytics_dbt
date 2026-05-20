@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fct_delivery_performance
+    description: >
+      Delivery SLA analysis per shipment.
+      Combines delivery records with vehicle and subscription context.
+      Key questions: which logistics partner has the best on-time rate?
+      Does home delivery cost more than hub pickup?
+      How much revenue is at risk from delayed deliveries?
+
+    columns:
+      - name: delivery_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+      - name: vehicle_id
+        description: Foreign key to the vehicle
+        tests:
+          - not_null
+
+      - name: subscription_id
+        description: Foreign key to the subscription
+
+      - name: delivery_type
+        description: Direction of delivery (outbound to customer, inbound return)
+
+      - name: delivery_method
+        description: Delivery channel (home_delivery or hub_pickup)
+
+      - name: logistics_partner
+        description: Company responsible for the delivery
+
+      - name: region
+        description: German federal state of the delivery
+
+      - name: delivery_month
+        description: Month number the delivery was planned for
+
+      - name: delivery_year
+        description: Year the delivery was planned for
+
+      - name: delivery_season
+        description: Season of the delivery (winter, spring, summer, autumn)
+
+      - name: is_delayed
+        description: True if the actual delivery date is after the planned date
+
+      - name: is_critical_delay
+        description: True if the delay exceeded 3 days
+
+      - name: delay_days
+        description: Number of days between planned and actual delivery
+
+      - name: delivery_cost
+        description: Cost of the delivery in euros
+
+      - name: brand
+        description: Brand of the vehicle being delivered
+
+      - name: vehicle_segment
+        description: Price segment of the vehicle (economy, mid_range, premium)
+
+      - name: monthly_fee
+        description: Monthly subscription fee associated with this delivery
+
+      - name: revenue_at_risk_from_delay
+        description: >
+          Estimated subscription revenue lost due to delivery delay,
+          calculated as daily fee multiplied by number of delay days
